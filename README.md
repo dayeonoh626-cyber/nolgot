@@ -6,6 +6,8 @@
 
 **앱 주소:** https://dayeonoh626-cyber.github.io/nolgot/
 
+> 🗣️ **새 앱 · 말벗:** 6개 언어(영·독·프·중·일·스) AI 회화 + 문장 교정 → https://dayeonoh626-cyber.github.io/nolgot/talk/ ([설명](talk/README.md))
+
 ## 주요 기능
 
 - **도시 선택·검색:** 전 세계 110개 도시 목록, 지역 검색, 지도에서 고르기, 현재 위치 주변

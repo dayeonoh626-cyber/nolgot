@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>말벗</title>
+  <meta name="description" content="영어·독일어·프랑스어·중국어·일본어·스페인어로 AI와 대화하고, 내가 쓴 문장을 교정·설명받는 앱" />
+  <meta name="theme-color" content="#4c5ce6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="말벗" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button id="backBtn" class="icon-btn" type="button" aria-label="처음으로" hidden>←</button>
+    <div class="title" id="title">말벗</div>
+    <button id="newBtn" class="icon-btn" type="button" aria-label="새 대화" title="새 대화" hidden>↺</button>
+    <button id="settingsBtn" class="icon-btn" type="button" aria-label="설정" title="설정">⚙︎</button>
+  </header>
+
+  <!-- 처음 화면: 언어·레벨·주제 고르기 -->
+  <main id="home" class="home">
+    <section id="keyCard" class="card notice" hidden>
+      <strong>시작하려면 Claude API 키가 필요해요</strong>
+      <p>오른쪽 위 <b>⚙︎ 설정</b>에서 키를 넣어 주세요. 키는 이 기기에만 저장되고 Anthropic API로만 전송돼요.</p>
+      <button type="button" class="btn small" id="keyCardBtn">키 넣기</button>
+    </section>
+
+    <h2>어떤 언어로 대화할까요?</h2>
+    <div id="langGrid" class="lang-grid" role="radiogroup" aria-label="언어"></div>
+
+    <h2>내 레벨</h2>
+    <div id="levelSeg" class="seg" role="radiogroup" aria-label="레벨"></div>
+
+    <h2>주제</h2>
+    <div id="topicChips" class="chips" role="radiogroup" aria-label="주제"></div>
+    <input id="customTopic" class="input" type="text" maxlength="120" placeholder="직접 입력 (예: 파리 빵집에서 크루아상 사기)" hidden />
+
+    <div class="start-row">
+      <button id="startBtn" class="btn primary" type="button">대화 시작</button>
+      <button id="resumeBtn" class="btn" type="button" hidden>이어서 하기</button>
+    </div>
+    <p class="hint">한국어로 써도 괜찮아요. 모르는 표현은 한국어로 쓰면 그 언어로 어떻게 말하는지 알려줘요.</p>
+  </main>
+
+  <!-- 대화 화면 -->
+  <main id="chat" class="chat" hidden>
+    <div id="log" class="log" aria-live="polite"></div>
+    <div id="suggest" class="suggest"></div>
+    <form id="composer" class="composer">
+      <button id="micBtn" class="icon-btn mic" type="button" aria-label="말로 입력" hidden>🎤</button>
+      <textarea id="input" rows="1" placeholder="메시지를 입력하세요" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+      <button id="sendBtn" class="send" type="submit" aria-label="보내기">↑</button>
+    </form>
+  </main>
+
+  <!-- 설정 -->
+  <dialog id="settings" class="sheet">
+    <form method="dialog" class="sheet-body" id="settingsForm">
+      <h2>설정</h2>
+      <label class="field">
+        <span>Claude API 키</span>
+        <input id="apiKey" class="input" type="password" autocomplete="off" placeholder="sk-ant-..." />
+        <small>console.anthropic.com → API Keys에서 만들 수 있어요. 이 기기의 브라우저에만 저장돼요.</small>
+      </label>
+      <label class="field">
+        <span>모델</span>
+        <select id="model" class="input">
+          <option value="claude-opus-5-5">Claude Opus 5.5 (가장 정확, 기본)</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (빠르고 저렴)</option>
+          <option value="claude-haiku-5-5">Claude Haiku 5.5 (가장 저렴)</option>
+        </select>
+      </label>
+      <label class="toggle"><input id="showKo" type="checkbox" /> <span>AI 답장 번역을 항상 펼쳐 보기</span></label>
+      <label class="toggle"><input id="autoSpeak" type="checkbox" /> <span>AI 답장을 자동으로 읽어주기</span></label>
+      <div class="sheet-actions">
+        <button type="button" class="btn danger" id="wipeBtn">모든 대화 기록 지우기</button>
+        <button type="submit" class="btn primary" id="saveSettings">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
